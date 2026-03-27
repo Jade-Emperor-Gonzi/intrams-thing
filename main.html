@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Checker</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #385ecf 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 { color: #333; margin-bottom: 1.5rem; }
+        
+        input[type="text"], input[type="password"], select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .checkbox-group {
+            text-align: left;
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3366d4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #2850b5; }
+
+        #checker-section { display: none; }
+        
+        .result-msg {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .error-box { 
+            color: #d9534f; 
+            background: #f9ebeb; 
+            border: 1px solid #f5c6cb;
+        }
+
+        .success-box { 
+            background: #e8f5e9; 
+            color: #2e7d32; 
+            border: 1px solid #c8e6c9; 
+        }
+
+        .error { color: #d9534f; background: #f9ebeb; padding: 5px; border-radius: 5px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="login-section">
+        <h2>Log In</h2>
+        <input type="text" id="user" placeholder="Username">
+        <input type="password" id="pass" placeholder="Password">
+        <p id="login-error" class="error" style="display:none;"></p>
+        <button onclick="login()">enter</button>
+    </div>
+
+    <div id="checker-section">
+        <h2>Team Checker</h2>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" id="reg"> <label for="reg">Are you registered?</label><br>
+            <input type="checkbox" id="med"> <label for="med">Medical clearance?</label>
+        </div>
+
+        <select id="grade">
+            <option value="7">Grade 7</option>
+            <option value="8">Grade 8</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+        </select>
+
+        <select id="section">
+            <option value="Emerald">Emerald</option>
+            <option value="Ruby">Ruby</option>
+        </select>
+
+        <button onclick="check()">Aye what's my team</button>
+        <div id="result-display" class="result-msg" style="display:none;"></div>
+    </div>
+</div>
+
+<script>
+    function login() {
+        const passValue = document.getElementById('pass').value;
+        const errorMsg = document.getElementById('login-error');
+        
+        const hasLetter = /[a-zA-Z]/.test(passValue);
+        const hasNumber = /[0-9]/.test(passValue);
+        const isLongEnough = passValue.length >= 8;
+
+        if (hasLetter && hasNumber && isLongEnough) {
+            document.getElementById('login-section').style.display = 'none';
+            document.getElementById('checker-section').style.display = 'block';
+        } else {
+            errorMsg.style.display = 'block';
+            errorMsg.innerText = "Password gotta be 8+ characters long with a letter and a number big dawg";
+        }
+    }
+
+    function check() {
+        const isReg = document.getElementById('reg').checked;
+        const isMed = document.getElementById('med').checked;
+        const grade = document.getElementById('grade').value;
+        const section = document.getElementById('section').value;
+        const display = document.getElementById('result-display');
+
+        display.style.display = 'block';
+        display.className = "result-msg"; 
+
+        if (!isReg || !isMed) {
+            display.classList.add("error-box");
+            display.innerText = "you need registration and clearance big dawg";
+            return;
+        }
+
+        let team = "";
+        if (grade === "8" || grade === "9") {
+            team = (section === "Emerald") ? "Red Bulldogs" : "Blue Bears";
+        } else {
+            team = (section === "Emerald") ? "Green Hornets" : "Yellow Tigers";
+        }
+
+        display.classList.add("success-box");
+        display.innerText = "You're " + team + " big dawg";
+    }
+</script>
+
+</body>
+</html>
